@@ -440,6 +440,26 @@ engines:
     engine: arxiv
     shortcut: arx
 
+  - name: authentic
+    engine: xpath
+    categories: [general, blogs]
+    paging: true
+    search_url: https://authentic.inbeta.cc/?q={query}&p={pageno}
+    first_page_num: 0
+    shortcut: au
+    disabled: true
+    inactive: true
+    results_xpath: //ol[contains(@class, "res")]/li
+    url_xpath: ./a/@href
+    title_xpath: ./a
+    content_xpath: ./div[contains(@class, "s")]
+    about:
+      website: https://authentic.inbeta.cc
+      description: "Search engine with the goal of surfacing authentic human expression on the internet"
+      use_official_api: false
+      require_api_key: false
+      results: HTML
+
   - name: avalw
     engine: json_engine
     shortcut: av
@@ -907,6 +927,13 @@ engines:
     inactive: true
     timeout: 5
 
+  - name: ecosystems
+    engine: ecosystems
+    shortcut: ecosys
+    # contact email must be set to use the engine
+    # contact_email: "foo@example.com"
+    inactive: true
+
   - name: 1x
     engine: www1x
     shortcut: 1x
@@ -1310,6 +1337,12 @@ engines:
       require_api_key: false
       results: JSON
 
+  - name: ibou
+    engine: ibou
+    shortcut: ib
+    disabled: true
+    inactive: true
+
   - name: iconify
     engine: iconify
     shortcut: ico
@@ -1441,7 +1474,6 @@ engines:
     engine: keenable
     shortcut: keen
     disabled: true
-    inactive: true
 
   - name: kozmonavt
     engine: xpath
@@ -1756,6 +1788,11 @@ engines:
     timeout: 5.0
     disabled: true
 
+  - name: nuget
+    engine: nuget
+    shortcut: nuget
+    disabled: true
+
   - name: nyaa
     engine: nyaa
     shortcut: nt
@@ -1902,6 +1939,13 @@ engines:
       require_api_key: false
       results: JSON
 
+  - name: parallelapi
+    engine: parallelapi
+    shortcut: par
+    api_key: ""
+    mode: fast
+    inactive: true
+
   - name: pdbe
     engine: pdbe
     shortcut: pdb
@@ -2039,6 +2083,32 @@ engines:
   - name: pubmed
     engine: pubmed
     shortcut: pub
+
+  - name: purili
+    engine: purili
+    categories: general
+    purili_categ: search
+    shortcut: pur
+    disabled: true
+    inactive: true
+
+  - name: purili images
+    engine: purili
+    categories: images
+    purili_categ: images
+    shortcut: puri
+    disabled: true
+    inactive: true
+
+  - name: purili news
+    engine: purili
+    categories: news
+    purili_categ: news
+    shortcut: purn
+    paging: false
+    timeout: 5
+    disabled: true
+    inactive: true
 
   - name: pypi
     shortcut: pypi
@@ -2487,6 +2557,8 @@ engines:
     content_xpath: ./td[2]/small
     categories: onions
     enable_http: true
+    # the onion server drops requests with the default (chrome) fingerprint
+    impersonate: firefox
     shortcut: tch
 
   # TubeArchivist is a self-hosted Youtube archivist software.
@@ -3247,6 +3319,27 @@ engines:
     disabled: true
     inactive: true
 
+  - name: yioop
+    engine: xpath
+    search_url: https://yioop.com/?q={query}&limit={pageno}&f=api
+    paging: true
+    first_page_num: 0
+    page_size: 10
+    categories: general
+    shortcut: yio
+    disabled: true
+    inactive: true
+    results_xpath: //div[@class='result']
+    url_xpath: ./h2/a/@href
+    title_xpath: ./h2/a
+    content_xpath: ./p
+    cookies:
+      yioopbiscuit: "something-that-looks-random"  # must be set, value doesn't matter
+    about:
+      website: https://yioop.com
+      description: "Open source PHP search engine"
+      results: HTML
+
   - name: zapmeta
     engine: xpath
     shortcut: zpm
@@ -3279,6 +3372,7 @@ engines:
     categories: [general, web]
     brave_category: search
     # brave_spellcheck: true
+    disabled: true
 
   - name: brave.images
     engine: brave
@@ -3416,77 +3510,6 @@ engines:
 #    engine: doku
 #    shortcut: uw
 #    base_url: 'https://doc.ubuntu-fr.org'
-
-# Be careful when enabling this engine if you are
-# running a public instance. Do not expose any sensitive
-# information. You can restrict access by configuring a list
-# of access tokens under tokens.
-#  - name: git grep
-#    engine: command
-#    command: ['git', 'grep', '{{QUERY}}']
-#    shortcut: gg
-#    tokens: []
-#    disabled: true
-#    delimiter:
-#        chars: ':'
-#        keys: ['filepath', 'code']
-
-# Be careful when enabling this engine if you are
-# running a public instance. Do not expose any sensitive
-# information. You can restrict access by configuring a list
-# of access tokens under tokens.
-#  - name: locate
-#    engine: command
-#    command: ['locate', '{{QUERY}}']
-#    shortcut: loc
-#    tokens: []
-#    disabled: true
-#    delimiter:
-#        chars: ' '
-#        keys: ['line']
-
-# Be careful when enabling this engine if you are
-# running a public instance. Do not expose any sensitive
-# information. You can restrict access by configuring a list
-# of access tokens under tokens.
-#  - name: find
-#    engine: command
-#    command: ['find', '.', '-name', '{{QUERY}}']
-#    query_type: path
-#    shortcut: fnd
-#    tokens: []
-#    disabled: true
-#    delimiter:
-#        chars: ' '
-#        keys: ['line']
-
-# Be careful when enabling this engine if you are
-# running a public instance. Do not expose any sensitive
-# information. You can restrict access by configuring a list
-# of access tokens under tokens.
-#  - name: pattern search in files
-#    engine: command
-#    command: ['fgrep', '{{QUERY}}']
-#    shortcut: fgr
-#    tokens: []
-#    disabled: true
-#    delimiter:
-#        chars: ' '
-#        keys: ['line']
-
-# Be careful when enabling this engine if you are
-# running a public instance. Do not expose any sensitive
-# information. You can restrict access by configuring a list
-# of access tokens under tokens.
-#  - name: regex search in files
-#    engine: command
-#    command: ['grep', '{{QUERY}}']
-#    shortcut: gr
-#    tokens: []
-#    disabled: true
-#    delimiter:
-#        chars: ' '
-#        keys: ['line']
 
 doi_resolvers:
   oadoi.org: 'https://oadoi.org/'
